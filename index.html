@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musclepedia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-180.png"><link rel="icon" href="ikona-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Musclepedia"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1b57c2"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Sofia Sans';font-weight:400;font-display:swap;src:url(font-sofia-sans-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans';font-weight:400;font-display:swap;src:url(font-sofia-sans-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans';font-weight:600;font-display:swap;src:url(font-sofia-sans-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans';font-weight:600;font-display:swap;src:url(font-sofia-sans-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans';font-weight:700;font-display:swap;src:url(font-sofia-sans-latin-ext-700.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans';font-weight:700;font-display:swap;src:url(font-sofia-sans-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans';font-weight:800;font-display:swap;src:url(font-sofia-sans-latin-ext-800.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans';font-weight:800;font-display:swap;src:url(font-sofia-sans-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:800;font-display:swap;src:url(font-sofia-sans-extra-condensed-latin-ext-800.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:800;font-display:swap;src:url(font-sofia-sans-extra-condensed-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:var(--blue);z-index:6}
+button,nav,.hero{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#111418);--ink:light-dark(#11151c,#f2f4f7);--mut:light-dark(#5a6270,#a4adba);--soft:light-dark(#f0f0ee,#1c2127);--soft2:light-dark(#e3e3df,#2a3038);
+--blue:light-dark(#1b57c2,#17428f);--blue2:light-dark(#164aa8,#123672);--link:light-dark(#1b57c2,#8db4ff);--bar:light-dark(#1b57c2,#5b8df0);--yel:#ffd21f;--yt:#11151c;--ht:#fff;--hero:var(--blue);--pat:none;--h0:#2f4274;--red:light-dark(#c8201a,#ff7a70);
+--body:#0b1730;--skin:#1d2d54;--num:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--gx:max(16px,env(safe-area-inset-left,0px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Sofia Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1{font:800 40px/1 var(--num)}h2{font:800 28px/1.05 var(--num)}h3{font-size:16px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:start}
+input,select,textarea{font-size:16px;background:var(--soft);border:0;border-radius:10px;min-height:44px;padding:8px 12px;width:100%}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{min-height:48px;border-radius:12px;padding:10px 18px;font-weight:700;background:var(--soft);text-align:center}.btn.go{background:var(--yel);color:var(--yt)}.btn.bad{color:var(--red)}.btn.w{width:100%}
+.mut{color:var(--mut);font-size:14px}.row{display:flex;gap:10px;align-items:center}.grow{flex:1}.n{font-family:var(--num);font-weight:800;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gx));padding-inline:var(--gx)}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:8px 14px;border-radius:22px;background:var(--soft);font-weight:600;font-size:15px;white-space:nowrap}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<main>
+<section class="view" id="v-tr">
+<style>
+main{padding-bottom:calc(150px + var(--sb))}
+.hero,.bar,.mini,.bigm,.tc{background:var(--pat),var(--hero);color:var(--ht)}
+.hero{padding:calc(12px + var(--st)) var(--gx) 14px}
+.hero .top{justify-content:space-between;min-height:48px}.hero p{font-size:15px;font-variant-numeric:tabular-nums}
+.hero .btn{min-height:44px;padding:8px 16px;flex:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--blue2);border-radius:12px;padding:3px;margin-top:10px}
+.seg button{min-height:44px;border-radius:9px;text-align:center;font-weight:600;font-size:15px;color:var(--ht)}.seg button[aria-pressed=true]{background:#fff;color:#11151c}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px auto 0;max-width:520px;position:relative}
+.figs svg{width:100%;height:auto;display:block;max-height:52vh}.figs path[data-m]{transition:fill .7s;cursor:pointer;stroke:var(--body);stroke-width:2}
+.figs path[data-m]:hover{stroke:#fff}.figs .hit{animation:hit .9s ease-out}@keyframes hit{0%{fill:#fff}100%{}}
+.figs span{position:absolute;top:4px;font-size:14px;font-weight:600}.figs span:nth-of-type(1){left:0}.figs span:nth-of-type(2){right:0}
+.scale{max-width:520px;margin:6px auto 0}.scale i{display:block;height:8px;border-radius:4px}
+.scale div{display:flex;justify-content:space-between;font-size:13px;margin-top:3px}
+.topm{display:flex;flex-wrap:wrap;gap:4px 14px;max-width:520px;margin:8px auto 0;min-height:26px}
+.topm button{min-height:30px;color:var(--ht);font-size:15px;display:flex;gap:6px;align-items:center}.topm b{font:800 20px/1 var(--num);min-width:34px}.topm i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--body);flex:none}
+.zoom{color:var(--ht);min-height:40px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;display:block;margin:auto}
+@media(max-width:899px){.cmp .seg,.cmp .scale,.cmp .figs span{display:none}.cmp .mapw{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:6px}.cmp .figs{display:flex;gap:4px;margin:0}.cmp .figs svg{height:clamp(160px,22vh,210px);width:auto}.cmp .topm button{max-width:100%;font-size:14px;gap:5px}.cmp .topm b{min-width:30px}.cmp .topm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmp .topm>span{white-space:normal}.cmp .topm{flex-direction:column;margin:0;gap:0;line-height:1.15}.cmp .zoom{margin:0}.cmp .hero{padding-bottom:10px}}
+@media(min-width:900px){.zoom{display:none}}
+</style>
+<div class="hero">
+  <div class="row top"><div class="grow"><h1 id="ttl">Trening</h1><p id="sub"></p></div><button class="btn go" id="finish" data-a="finish" hidden>Zakończ</button></div>
+  <div class="seg" id="mode" role="group" aria-label="Co pokazuje mapa"><button data-a="mode" data-v="d">Dziś</button><button data-a="mode" data-v="f">Zmęczenie</button><button data-a="mode" data-v="w">7 dni</button></div>
+  <div class="mapw"><div class="figs" id="map"></div>
+  <div class="scale"><i></i><div><span>Wypoczęty</span><span id="scm"></span><span>Przetrenowany</span></div></div>
+  <div><div class="topm" id="topm"></div><button class="zoom" data-a="zoom" id="zoom" hidden></button></div></div>
+</div>
+<style>
+.pan{padding:16px var(--gx) 0;max-width:720px;margin:auto}
+#bwask{background:var(--soft);border-radius:14px;padding:14px;margin-bottom:16px}#bwask .row{margin-top:10px}
+.pick{width:100%;display:flex;align-items:center;gap:12px;min-height:60px}.pick h2{overflow-wrap:break-word}.pick svg{flex:none;width:44px;height:44px;padding:11px;border-radius:50%;background:var(--soft)}
+.ctx{margin-top:4px;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.duo.one{grid-template-columns:1fr}
+.stp label{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}.stp div{display:grid;grid-template-columns:48px 1fr 48px;background:var(--soft);border-radius:14px;overflow:hidden}
+.stp button{height:68px;font:700 30px/1 'Sofia Sans',sans-serif;text-align:center}.stp button:active{background:var(--soft2)}
+.stp input{background:none;border-radius:0;padding:0;text-align:center;font:800 46px/1 var(--num);height:68px}
+.pl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px;color:var(--mut);min-height:26px}
+.disc{display:inline-grid;place-items:center;height:26px;min-width:26px;padding:0 6px;border-radius:7px;font:800 17px/1 var(--num)}
+.lab{font-size:14px;color:var(--mut);margin:12px 0 6px}
+#save{margin-top:14px;min-height:60px;font-size:20px}#prev{margin-top:8px;text-align:center;font-size:15px;color:var(--mut);min-height:22px}
+.sets{margin-top:10px}.set{width:100%;display:grid;grid-template-columns:30px 1fr auto 24px;gap:8px;align-items:center;min-height:50px;border-top:1px solid var(--soft2)}
+.set b{font:800 26px/1 var(--num);font-variant-numeric:tabular-nums}.set span{color:var(--mut);font-size:14px}.set .pr{background:var(--yel);color:var(--yt);font-weight:700;border-radius:6px;padding:2px 7px;font-size:13px}
+.blk{border-top:6px solid var(--soft);margin-inline:calc(-1*var(--gx));padding:14px var(--gx) 6px}.blk>button:first-child{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sec{margin-top:26px}.sec>h2{margin-bottom:10px}
+.plan{width:100%;display:block;background:var(--soft);border-radius:14px;padding:14px;margin-bottom:10px}
+</style>
+<div class="pan">
+  <div id="bwask" hidden><h3>Sylwetka i waga</h3><p class="mut">Od nich zależą wygląd mapy, jej skala oraz liczenie podciągania, pompek i dipów.</p><div class="seg sx" role="group" aria-label="Sylwetka"><button data-a="sex" data-v="m">Męska</button><button data-a="sex" data-v="f">Kobieca</button></div><div class="row"><input id="bwIn" inputmode="decimal" placeholder="Waga, np. 70" aria-label="Waga ciała w kg" class="grow"><button class="btn go" data-a="bwsave">Zapisz</button></div></div>
+  <div id="noex">
+    <button class="btn go w" data-a="pick" style="min-height:60px;font-size:20px">Wybierz ćwiczenie</button>
+    <button class="prz" data-a="themes" id="prT"></button>
+    <div class="sec" id="recs"></div>
+    <div class="sec"><h2>Zacznij z planem</h2><div id="plansT"></div></div>
+  </div>
+  <div id="log" hidden>
+    <button class="pick" data-a="pick"><div class="grow"><h2 id="exn"></h2><p class="mut" id="exs"></p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <p class="ctx" id="ctx"></p>
+    <div class="duo" id="duo">
+      <div class="stp" id="stW"><label for="inW" id="lbW">Ciężar (kg)</label><div><button data-a="st" data-f="W" data-d="-1" aria-label="Mniej kg">−</button><input id="inW" inputmode="decimal" autocomplete="off"><button data-a="st" data-f="W" data-d="1" aria-label="Więcej kg">+</button></div></div>
+      <div class="stp" id="stR"><label for="inR" id="lbR">Powtórzenia</label><div><button data-a="st" data-f="R" data-d="-1" aria-label="Mniej">−</button><input id="inR" inputmode="numeric" autocomplete="off"><button data-a="st" data-f="R" data-d="1" aria-label="Więcej">+</button></div></div>
+    </div>
+    <div class="pl" id="plates"></div>
+    <button class="btn w" id="stopw" data-a="stopw" hidden>Włącz stoper</button>
+    <p class="lab">Zapas do upadku</p>
+    <div class="chips" id="rir"><button class="chip" data-a="rir" data-v="0">Do upadku</button><button class="chip" data-a="rir" data-v="1">1 powt.</button><button class="chip" data-a="rir" data-v="2">2 powt.</button><button class="chip" data-a="rir" data-v="3">3 i więcej</button><button class="chip" data-a="warm">Rozgrzewka</button><button class="chip" data-a="drop">Drop set</button></div>
+    <button class="btn go w" id="save" data-a="save">Zapisz serię</button>
+    <p id="prev"></p>
+    <div class="sets" id="sets"></div>
+    <div id="sess" class="sec"></div>
+    <div class="row" style="margin-top:16px;flex-wrap:wrap"><button class="btn grow" data-a="next">Następne ćwiczenie</button><button class="btn grow" data-a="info">Progres i rekordy</button></div>
+    <p class="lab"><label for="note">Notatka do treningu</label></p><textarea id="note" rows="2" placeholder="Samopoczucie, technika, ból…"></textarea>
+  </div>
+</div>
+</section>
+
+<section class="view" id="v-ex" hidden>
+<style>
+.bar{padding:calc(14px + var(--st)) var(--gx) 14px}.bar .in{max-width:720px;margin:auto}
+#q{margin-top:12px;background:#fff;color:#11151c;min-height:52px;font-size:18px}#q::placeholder{color:#5a6270}
+.ex{display:grid;grid-template-columns:1fr 48px;align-items:center;border-bottom:1px solid var(--soft2)}.ex>button:first-child{padding:10px 0;min-height:60px}.ex h3{line-height:1.25}.ex p{font-size:14px;color:var(--mut)}
+.add{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:26px;line-height:1}
+.fil{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+</style>
+<div class="bar"><div class="in"><div class="row" style="justify-content:space-between"><h1 id="exh">Ćwiczenia</h1><button class="btn go" data-a="custom" style="min-height:44px">Dodaj własne</button></div><input id="q" type="search" placeholder="Szukaj po polsku lub angielsku" aria-label="Szukaj ćwiczenia" autocomplete="off"></div></div>
+<div class="pan"><div class="chips" id="grp"></div>
+<div class="fil"><select id="eq" aria-label="Sprzęt"></select><select id="so" aria-label="Kolejność"><option value="p">Najpopularniejsze</option><option value="a">Alfabetycznie</option><option value="u">Najczęściej robione</option><option value="x">Najdziwniejsze</option></select></div>
+<p class="mut" id="exc"></p><div id="exl"></div></div>
+</section>
+
+<section class="view" id="v-hi" hidden>
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}.cal span{font-size:13px;text-align:center;color:var(--mut)}
+.cal button,.cal u{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:15px;text-align:center;color:var(--mut)}.cal button{background:var(--bar);color:light-dark(#fff,#0b1017);font-weight:800}.cal .now{box-shadow:inset 0 0 0 2px var(--ink)}
+.wk{width:100%;display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--soft2)}
+.mini{display:flex;border-radius:10px;padding:5px 3px}.mini svg{width:50%;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}.stats div{border-top:4px solid var(--bar);padding-top:8px}.stats b{display:block;font:800 34px/1 var(--num)}
+.ch{position:relative;margin-top:8px}.ch svg{display:block;width:100%;overflow:visible}.tip{position:absolute;top:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 9px;font-size:14px;pointer-events:none;white-space:nowrap}
+.mb{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;align-items:center;min-height:36px;width:100%;font-size:15px}.mb i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--bar)}.mb b{text-align:end;font:800 20px/1 var(--num)}
+.rec{width:100%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;min-height:56px;border-bottom:1px solid var(--soft2)}.rec b{font:800 28px/1 var(--num)}
+</style>
+<div class="bar"><div class="in"><h1>Historia</h1><div class="seg" id="hseg"><button data-a="hs" data-v="t">Treningi</button><button data-a="hs" data-v="m">Mięśnie</button><button data-a="hs" data-v="r">Rekordy</button></div></div></div>
+<div class="pan" id="hi"></div>
+</section>
+
+<section class="view" id="v-to" hidden>
+<style>
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.frm label,.fl{font-size:14px;color:var(--mut);display:block}.frm label input,.frm label select{margin-top:4px;color:var(--ink)}
+.bb{display:block;width:100%;height:120px;margin-top:10px}
+.sw{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid var(--soft2);gap:12px}.sw input{width:26px;height:26px;min-height:0;accent-color:var(--bar);flex:none}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;text-align:end;border-bottom:1px solid var(--soft2)}th{font-size:14px;color:var(--mut);font-weight:600}td:first-child,th:first-child{text-align:start}
+</style>
+<div class="bar"><div class="in"><h1>Narzędzia</h1></div></div>
+<div class="pan">
+  <h2>Punkty i motywy</h2><button class="prz" data-a="themes" id="prP"></button>
+  <h2 class="sec" style="margin-bottom:0">Plany treningowe</h2><div id="plansP" style="margin-top:10px"></div><button class="btn w" data-a="pnew">Ułóż nowy plan</button>
+  <div class="sec"><h2>Kalkulator talerzy</h2><div class="frm"><label>Ciężar na gryfie (kg)<input id="pcW" inputmode="decimal" value="100"></label><label>Gryf<select id="pcB"><option value="20">Olimpijski 20 kg</option><option value="15">Damski 15 kg</option><option value="10">Krótki 10 kg</option><option value="25">Trap bar 25 kg</option><option value="30">SSB 30 kg</option><option value="7">Łamany 7 kg</option><option value="0">Bez gryfu</option></select></label></div><div id="pcO"></div></div>
+  <div class="sec"><h2>Maks i rozgrzewka</h2><div class="frm"><label>Ciężar (kg)<input id="rmW" inputmode="decimal" value="100"></label><label>Powtórzenia<input id="rmR" inputmode="numeric" value="5"></label></div><div id="rmO" style="margin-top:10px"></div></div>
+  <div class="sec"><h2>Ustawienia</h2><div class="frm"><label>Sylwetka<select id="seSx"><option value="m">Męska</option><option value="f">Kobieca</option></select></label><label>Waga ciała (kg)<input id="seBw" inputmode="decimal"></label><label>Skala mapy<select id="seLv"><option value="0.7">Początkujący</option><option value="1">Średni</option><option value="1.3">Zaawansowany</option><option value="1.6">Bardzo mocny</option></select></label><label>Przerwa (sekundy)<input id="seRe" inputmode="numeric"></label><label>Skok ciężaru (kg)<select id="seSt"><option>0.5</option><option>1</option><option>1.25</option><option>2</option><option>2.5</option><option>5</option></select></label><label>Motyw<button class="btn w" data-a="themes" id="seTh" style="margin-top:4px;min-height:44px;color:var(--ink)"></button></label></div>
+  <button class="btn w" data-a="bwl" style="margin-top:10px">Historia wagi ciała</button><label class="sw" style="margin-top:8px">Timer startuje po zapisaniu serii<input type="checkbox" id="seAu"></label><label class="sw">Dźwięk na koniec przerwy<input type="checkbox" id="seSn"></label></div>
+  <div class="sec"><h2>Twoje dane</h2><p class="mut" id="sync"></p><div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn grow" data-a="csv">Eksport CSV</button><button class="btn grow" data-a="json">Kopia zapasowa</button><button class="btn grow" data-a="imp">Wczytaj kopię</button></div><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div class="sec"><h2>Jak liczy mapa</h2><p>Każda seria daje punkt, gdy zrobisz 10 powtórzeń ciężarem typowym dla danego ćwiczenia i Twojej wagi. Więcej kilogramów albo więcej powtórzeń to proporcjonalnie więcej. Główny mięsień dostaje całość, pomocnicze ułamek. Przy kobiecej sylwetce ciężary typowe są niższe, zwłaszcza na górę ciała. Dzięki przeliczeniu na ćwiczenie 10 kg we wznosach bokiem może znaczyć dla barków tyle, co 90 kg na klatkę.</p><p style="margin-top:8px">Zmęczenie spada z czasem: małe partie o połowę co 20 godzin, duże co 30. To szacunek do planowania, nie pomiar.</p><p class="mut" style="margin-top:12px">Baza ćwiczeń: free-exercise-db (domena publiczna) i własne opisy. Rysunek ciała: react-native-body-highlighter, MIT, © 2022 ELABBASSI Hicham. Krój pisma: Sofia Sans, SIL OFL 1.1.</p></div>
+</div>
+</section>
+</main>
+
+<style>
+#rest{position:fixed;inset:auto 0 calc(64px + var(--sb));z-index:5;background:var(--ink);color:var(--bg);display:grid;grid-template-columns:52px 1fr auto auto auto;gap:8px;align-items:center;padding:7px var(--gx)}
+#rest.end{background:var(--yel);color:var(--yt)}#rest .n{font-size:38px;line-height:1;white-space:nowrap}#rest button{min-height:46px}#rest .sb{border-radius:10px;padding:0 12px;font-weight:700;background:color-mix(in srgb,currentColor 16%,transparent)}
+nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--soft2);padding-bottom:var(--sb)}
+nav button{height:63px;display:grid;place-items:center;align-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mut)}nav button[aria-current=page]{color:var(--link)}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:88dvh;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#0009}
+.dl{padding:18px var(--gx) calc(22px + var(--sb))}.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.bigm{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;padding:12px 8px;margin:10px 0;max-height:300px}.bigm svg{width:100%;height:276px}
+#toast{position:fixed;inset:auto var(--gx) calc(142px + var(--sb));z-index:9;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:600;max-width:560px;margin:auto}#toast button{flex:none;font-weight:800;text-decoration:underline;min-height:32px}
+dialog .seg{background:var(--soft);margin-top:10px}dialog .seg button{color:var(--ink)}dialog .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:4px}.big b{font:800 34px/1 var(--num);white-space:nowrap}.ch{touch-action:pan-y}
+.pips{display:flex;gap:5px;align-items:center;height:64px;margin:12px 0 6px;background:linear-gradient(var(--mut),var(--mut)) center/100% 8px no-repeat}.pips i{flex:1;height:56px;border-radius:5px;background:var(--soft2)}.pips .on{background:var(--bar)}
+.sx{background:var(--soft2)}.sx button{color:var(--ink)}
+.prz{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:12px;min-height:64px}.prz>b{font:800 40px/1 var(--num)}.prz i{display:block;height:8px;border-radius:4px;background:var(--soft2);margin-top:6px;overflow:hidden}.prz i::before{content:"";display:block;height:100%;width:var(--w);background:var(--bar);border-radius:4px}
+.ths{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:14px}.tc{border-radius:16px;overflow:hidden;height:136px;display:grid;place-items:end center;width:100%;position:relative}.tc svg{height:128px;width:auto;display:block}.tc u{position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 3px var(--body)}
+.th h3{margin:8px 0 6px}.th .btn{min-height:44px;padding:8px 10px;font-size:15px}.th .btn:disabled{color:var(--mut);cursor:default}.th .on{box-shadow:inset 0 0 0 2px var(--ink);background:none}
+input[type=color]{padding:4px;height:52px;cursor:pointer}.rmp{display:block;width:84px;height:12px;border-radius:6px;margin-top:5px}
+.plate{width:min(74vw,300px);display:block;margin:8px auto}
+@media(min-width:900px){#v-tr:not([hidden]){display:grid;grid-template-columns:minmax(380px,46%) 1fr;align-items:start}.hero{position:sticky;top:0;min-height:100vh;padding-inline:32px}.pan{width:100%;padding-inline:28px}}
+</style>
+<div id="rest" role="timer" hidden><button data-a="tbig" id="tpl" aria-label="Pokaż duży timer"></button><button data-a="tbig"><span class="n" id="tt">0:00</span></button><button class="sb" data-a="tadd" data-v="-15">−15</button><button class="sb" data-a="tadd" data-v="15">+15</button><button class="sb" data-a="tstop">Koniec</button></div>
+<nav aria-label="Widoki">
+<button data-a="tab" data-v="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6v12M3 9v6M17.5 6v12M21 9v6M6.5 12h11"/></svg>Trening</button>
+<button data-a="tab" data-v="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Ćwiczenia</button>
+<button data-a="tab" data-v="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Historia</button>
+<button data-a="tab" data-v="to"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3M12 18v3"/></svg>Narzędzia</button>
+</nav>
+<dialog id="sh"></dialog><dialog id="sh2"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>window.SOLO=1;if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script src="body.js"></script>
+<script src="themes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
